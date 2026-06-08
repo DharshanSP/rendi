@@ -1,47 +1,96 @@
-# 🎬 rendi — Premium Glassmorphism IMDb Clone
+# rendi — Premium Glassmorphism IMDb Clone
 
-**rendi** is a high-fidelity cinematic catalog and IMDb clone website built with modern, ultra-sleek **Glassmorphism** styling principles. This client-side application enables users to discover featured films, search a database in real time, build a personalized watchlist, grade movies with an interactive 10-star rating selector, and write persistent user reviews.
-
----
-
-## ✨ Features
-
-* **💎 Pure Glassmorphism Aesthetic**: Beautiful frosted-glass panels (`backdrop-filter: blur(20px)`), ultra-fine borders with light glows, deep radial mesh gradients, and floating headers.
-* **🎠 Autoplay Hero Slideshow**: An animated home header showcase displaying top blockbuster films with descriptions, IMDb rating badges, and instant actions.
-* **📱 Immersive Detail Modals**: High-fidelity movie profiles that present casting tables, synopses, and embedded trailer feeds.
-* **🔍 Instant Search Engine**: Keystroke-based search filtering that searches titles, genres, and cast lists instantly.
-* **⭐ Interactive 10-Star Ratings**: Persistent stars selector allowing users to submit ratings that save straight to browser memory.
-* **💬 Review Board & Editor**: Users can add written reviews under customized usernames, immediately prepending reviews lists.
-* **📌 Dynamic Watchlist**: Personalized lists showing movies added by the user, persisted via `localStorage` and updated in real-time across the navbar badge and list sliders.
+**rendi** is a high-fidelity cinematic catalog and IMDb clone built with React + Vite and a premium **Glassmorphism** design system. Discover movies, search in real time, build a watchlist, rate with a 10-star system, and write persistent reviews.
 
 ---
 
-## 🛠️ Technology Stack
+## Features
 
-* **Structure**: Semantic HTML5 with Google Fonts (Outfit, Plus Jakarta Sans) and FontAwesome icon kits.
-* **Styling**: Vanilla CSS (Variables, radial ambient background meshes, custom scrollbars, and keyframe transitions).
-* **Logic**: Vanilla ES6+ Javascript (Dynamic renders, search matching algorithms, client data models, and LocalStorage pipelines).
+* **Glassmorphism Aesthetic** — Frosted-glass panels (`backdrop-filter: blur(16-24px)`), radial mesh gradients, floating headers, and subtle glow effects.
+* **Autoplay Hero Slideshow** — Animated home header showcasing featured blockbusters with metadata and instant actions.
+* **Immersive Detail Modal** — Full-screen overlay with poster, cast grid, synopsis, embedded YouTube trailer, and review section.
+* **Instant Search** — Keystroke-based filtering across titles, genres, and cast names.
+* **10-Star Ratings** — Interactive star selector saved to `localStorage`.
+* **User Reviews** — Submit written reviews with custom username; prepended in real time.
+* **Dynamic Watchlist** — Bookmark movies with a badge counter and dedicated watchlist slider.
+* **Keyboard & Screen Reader Accessible** — Escape closes modal, `aria-label` on all controls, `role="dialog"` on modal.
 
 ---
 
-## 📁 File Structure
+## Tech Stack
 
-```text
+| Layer | Technology |
+|-------|-----------|
+| Runtime | Node.js (via Vite) |
+| Language | JavaScript (JSX) |
+| UI | React 19 |
+| Build | Vite 8 + @vitejs/plugin-react |
+| Styling | Tailwind CSS 3 + PostCSS + Autoprefixer |
+| Icons | FontAwesome 6.4 (CDN) |
+| Fonts | Outfit (headings), Plus Jakarta Sans (body) |
+| Persistence | `localStorage` (watchlist, ratings, reviews) |
+
+---
+
+## File Structure
+
+```
 rendi/
-├── index.html     # Page architecture, modals, headers, and footer blocks
-├── style.css      # Custom variables, glass filters, layouts, and animations
-├── app.js         # Interactive database, search, ratings, reviews, and watchlist engines
-└── README.md      # Project details, technology summary, and guides
+├── index.html               # Vite entry HTML
+├── package.json             # Dependencies & scripts
+├── vite.config.js           # Vite config
+├── tailwind.config.js       # Tailwind theme & animations
+├── postcss.config.js        # PostCSS plugins
+├── .gitignore
+├── README.md
+├── src/
+│   ├── main.jsx             # React entry point
+│   ├── App.jsx              # Root component (routing, background meshes)
+│   ├── index.css            # Tailwind directives + glassmorphism CSS
+│   ├── data/
+│   │   └── movies.js        # Movie database (8 entries)
+│   ├── context/
+│   │   └── AppContext.jsx   # Global state via Context + localStorage
+│   └── components/
+│       ├── Header.jsx       # Fixed navbar with search
+│       ├── HeroCarousel.jsx # Autoplay hero slideshow
+│       ├── MovieSlider.jsx  # Horizontal scrollable rows
+│       ├── MovieCard.jsx    # Movie poster card (memoized)
+│       ├── MovieModal.jsx   # Full detail modal (Escape to close)
+│       ├── SearchView.jsx   # Search results page
+│       ├── StarRating.jsx   # 10-star interactive rating
+│       ├── ReviewForm.jsx   # Review submission form
+│       ├── ReviewList.jsx   # User reviews display
+│       └── Footer.jsx       # Site footer with navigation
+└── dist/                    # Production build output
 ```
 
 ---
 
-## 🚀 Quick Start / How to Run
+## Quick Start
 
-1. Clone or download this project folder to your local machine.
-2. Open `index.html` directly in any web browser (Chrome, Firefox, Safari, Edge, etc.).
-3. Interact with the elements:
-   * **Hover** cards to witness smooth parallax scaling and glowing strokes.
-   * **Click** a film to view the details sheet, play trailers, rate, and review.
-   * **Type** in the search bar to locate specific genres or characters.
-   * **Bookmark** movies to watch the Watchlist update in real-time.
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev        # → http://localhost:5173
+
+# Production build
+npm run build      # → dist/
+
+# Preview production build
+npm run preview    # → http://localhost:4173
+```
+
+---
+
+## Usage
+
+* **Hover** movie cards for a smooth reveal of genres, title, and rating.
+* **Click** a card to open the detail modal — view the synopsis, cast, trailer, and reviews.
+* **Type** in the search bar to instantly filter movies, genres, or cast members.
+* **Click the bookmark icon** to add/remove movies from your watchlist.
+* **Rate movies** with the interactive 10-star system.
+* **Write reviews** with a custom username — they persist in the browser.
+* **Press Escape** or click outside the modal to close it.
