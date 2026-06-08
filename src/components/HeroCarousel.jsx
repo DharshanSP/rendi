@@ -89,12 +89,14 @@ export default function HeroCarousel() {
 
       <button
         onClick={() => goTo(active - 1)}
+        aria-label="Previous slide"
         className="absolute top-1/2 -translate-y-1/2 left-4 md:left-8 z-20 w-[50px] h-[50px] rounded-full bg-white/[0.05] backdrop-blur-md border border-white/10 text-[#f3f4f6] flex items-center justify-center cursor-pointer text-lg transition-all duration-200 hover:bg-imdb hover:text-dark hover:border-imdb hover:shadow-glow"
       >
         <i className="fa-solid fa-chevron-left" />
       </button>
       <button
         onClick={() => goTo(active + 1)}
+        aria-label="Next slide"
         className="absolute top-1/2 -translate-y-1/2 right-4 md:right-8 z-20 w-[50px] h-[50px] rounded-full bg-white/[0.05] backdrop-blur-md border border-white/10 text-[#f3f4f6] flex items-center justify-center cursor-pointer text-lg transition-all duration-200 hover:bg-imdb hover:text-dark hover:border-imdb hover:shadow-glow"
       >
         <i className="fa-solid fa-chevron-right" />

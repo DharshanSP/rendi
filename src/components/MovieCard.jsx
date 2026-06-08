@@ -1,6 +1,7 @@
+import { memo } from 'react'
 import { useApp } from '../context/AppContext'
 
-export default function MovieCard({ movie }) {
+const MovieCard = memo(function MovieCard({ movie }) {
   const { watchlist, toggleWatchlist, openMovieDetails } = useApp()
   const isWatchlisted = watchlist.includes(movie.id)
 
@@ -46,4 +47,6 @@ export default function MovieCard({ movie }) {
       </div>
     </div>
   )
-}
+})
+
+export default MovieCard

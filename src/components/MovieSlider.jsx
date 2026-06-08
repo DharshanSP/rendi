@@ -22,12 +22,14 @@ export default function MovieSlider({ title, icon, movies, id, hideControls }) {
           <div className="flex gap-2">
             <button
               onClick={() => scroll(-1)}
+              aria-label="Scroll left"
               className="w-[38px] h-[38px] rounded-full bg-white/[0.04] border border-white/10 text-[#f3f4f6] flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-white/[0.15] hover:border-white/30"
             >
               <i className="fa-solid fa-chevron-left" />
             </button>
             <button
               onClick={() => scroll(1)}
+              aria-label="Scroll right"
               className="w-[38px] h-[38px] rounded-full bg-white/[0.04] border border-white/10 text-[#f3f4f6] flex items-center justify-center cursor-pointer transition-all duration-200 hover:bg-white/[0.15] hover:border-white/30"
             >
               <i className="fa-solid fa-chevron-right" />

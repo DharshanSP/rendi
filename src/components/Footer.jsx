@@ -13,20 +13,20 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex gap-10">
+          <nav className="flex gap-10" aria-label="Footer navigation">
             <div className="flex flex-col gap-3">
               <h4 className="font-heading text-[#f3f4f6] font-semibold mb-1">Explore</h4>
-              <a href="#" className="text-[#9ca3af] no-underline text-sm transition-all duration-200 hover:text-imdb">Movies</a>
-              <a href="#" className="text-[#9ca3af] no-underline text-sm transition-all duration-200 hover:text-imdb">TV Shows</a>
-              <a href="#" className="text-[#9ca3af] no-underline text-sm transition-all duration-200 hover:text-imdb">Top Rated</a>
+              <button onClick={() => document.getElementById('trending-section')?.scrollIntoView({ behavior: 'smooth' })} className="text-[#9ca3af] bg-transparent border-none text-left text-sm cursor-pointer transition-all duration-200 hover:text-imdb">Movies</button>
+              <button onClick={() => document.getElementById('tv-shows-section')?.scrollIntoView({ behavior: 'smooth' })} className="text-[#9ca3af] bg-transparent border-none text-left text-sm cursor-pointer transition-all duration-200 hover:text-imdb">TV Shows</button>
+              <button onClick={() => document.getElementById('top-rated-section')?.scrollIntoView({ behavior: 'smooth' })} className="text-[#9ca3af] bg-transparent border-none text-left text-sm cursor-pointer transition-all duration-200 hover:text-imdb">Top Rated</button>
             </div>
             <div className="flex flex-col gap-3">
               <h4 className="font-heading text-[#f3f4f6] font-semibold mb-1">Features</h4>
               <a href="#watchlist-section" className="text-[#9ca3af] no-underline text-sm transition-all duration-200 hover:text-imdb">Watchlist</a>
-              <a href="#" className="text-[#9ca3af] no-underline text-sm transition-all duration-200 hover:text-imdb">Community Reviews</a>
-              <a href="#" className="text-[#9ca3af] no-underline text-sm transition-all duration-200 hover:text-imdb">Trailers</a>
+              <a href="#top-rated-section" className="text-[#9ca3af] no-underline text-sm transition-all duration-200 hover:text-imdb">Community Reviews</a>
+              <button onClick={() => document.getElementById('trending-section')?.scrollIntoView({ behavior: 'smooth' })} className="text-[#9ca3af] bg-transparent border-none text-left text-sm cursor-pointer transition-all duration-200 hover:text-imdb">Trailers</button>
             </div>
-          </div>
+          </nav>
         </div>
 
         <div className="text-center border-t border-white/[0.05] pt-6 text-sm text-[#9ca3af]">

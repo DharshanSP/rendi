@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useApp } from '../context/AppContext'
 import StarRating from './StarRating'
 import ReviewForm from './ReviewForm'
@@ -9,6 +9,19 @@ export default function MovieModal() {
   const [playing, setPlaying] = useState(false)
 
   const movie = getMovie(selectedMovieId)
+
+  useEffect(() => {
+    const handleKey = (e) => { if (e.key === 'Escape') closeMovieDetails() }
+    if (selectedMovieId) {
+      document.addEventListener('keydown', handleKey)
+      document.body.style.overflow = 'hidden'
+    }
+    return () => {
+      document.removeEventListener('keydown', handleKey)
+      document.body.style.overflow = ''
+    }
+  }, [selectedMovieId, closeMovieDetails])
+
   if (!movie) return null
 
   const isWatchlisted = watchlist.includes(movie.id)
@@ -18,11 +31,15 @@ export default function MovieModal() {
   return (
     <div
       className="fixed inset-0 bg-black/70 backdrop-blur-xl z-[2000] flex items-center justify-center p-4 opacity-100 pointer-events-auto transition-opacity duration-500"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${movie.title} details`}
       onClick={(e) => { if (e.target === e.currentTarget) closeMovieDetails() }}
     >
       <div className="glass-panel-heavy relative w-full max-w-[1200px] h-[85vh] max-h-[900px] overflow-y-auto flex flex-col">
         <button
           onClick={closeMovieDetails}
+          aria-label="Close modal"
           className="absolute top-5 right-5 z-10 w-11 h-11 rounded-full bg-white/[0.05] backdrop-blur-md border border-white/10 text-[#f3f4f6] flex items-center justify-center text-lg cursor-pointer transition-all duration-200 hover:bg-imdb hover:text-dark hover:border-imdb hover:rotate-90"
         >
           <i className="fa-solid fa-xmark" />
